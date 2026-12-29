@@ -1,1162 +1,872 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+const canteenName = "Campus Canteen";
+const gstRate = 0.05;
+const discountRate = 0.10;
 
-:root {
-    --ink: #351923;
-    --wine: #642B3B;
-    --muted: #A66B58;
-    --cream: #FFF6EB;
-    --paper: #FFF9F2;
-    --gold: #C9A46A;
-    --sage: #E5D4C8;
-    --line: #E6D6C9;
-    --shadow: 0 14px 40px rgba(53, 25, 35, 0.12);
-}
+let cart = [];
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+const foodItems = [
+    { name: "Veg Fried Rice", price: 80 },
+    { name: "Chicken Biryani", price: 150 },
+    { name: "Masala Dosa", price: 60 },
+    { name: "Sandwich", price: 50 },
+    { name: "Fresh Juice", price: 40 },
+    { name: "Croissant", price: 60 },
+    { name: "Ice Cream", price: 50 },
+    { name: "Pasta", price: 180 }
+];
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
-}
+const money = (amount) => `₹${amount.toFixed(2)}`;
 
-body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: 'DM Sans', sans-serif;
-    line-height: 1.6;
-}
+function writeOutput(id, message) {
+    const element = document.getElementById(id);
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button,
-input {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-/* HEADER AND NAVIGATION */
-
-.site-header {
-    min-height: 76px;
-    padding: 0 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(255, 246, 235, 0.97);
-    border-bottom: 1px solid var(--line);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    backdrop-filter: blur(12px);
-}
-
-.brand {
-    display: flex;
-    gap: 11px;
-    align-items: center;
-}
-
-.brand-mark {
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--wine);
-    color: white;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.brand strong,
-.brand small {
-    display: block;
-}
-
-.brand strong {
-    color: var(--ink);
-    font-size: 15px;
-    letter-spacing: 0.3px;
-}
-
-.brand small {
-    color: var(--muted);
-    font-size: 10px;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 21px;
-}
-
-nav a {
-    color: var(--wine);
-    font-size: 11px;
-    font-weight: 700;
-    transition: color 0.3s ease;
-}
-
-nav a:hover {
-    color: var(--gold);
-}
-
-.menu-toggle {
-    display: none;
-    border: 0;
-    background: none;
-    color: var(--wine);
-    font-size: 25px;
-}
-
-/* HERO SECTION */
-
-.hero {
-    min-height: 475px;
-    padding: 65px 10%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 50px;
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 75% 50%, var(--sage) 0, transparent 31%),
-        var(--cream);
-}
-
-#particles-js {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-}
-
-.hero-content,
-.welcome-content {
-    position: relative;
-    z-index: 1;
-    max-width: 510px;
-}
-
-.eyebrow {
-    color: var(--gold);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-h1,
-h2 {
-    font-family: 'Playfair Display', serif;
-}
-
-h1 {
-    color: var(--ink);
-    font-size: clamp(42px, 6vw, 68px);
-    line-height: 1.1;
-    letter-spacing: -1.5px;
-    margin-bottom: 20px;
-}
-
-h1 span {
-    color: var(--wine);
-}
-
-h2,
-h3,
-p {
-    margin-top: 0;
-}
-
-.hero-content > p,
-.welcome-content > p {
-    max-width: 430px;
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 27px;
-}
-
-.welcome-content {
-    max-width: 650px;
-    padding: 45px 20px;
-    text-align: center;
-}
-
-.welcome-content h1 {
-    color: var(--gold);
-    font-size: clamp(32px, 5vw, 48px);
-    margin-bottom: 20px;
-}
-
-.welcome-content h2 {
-    color: var(--wine);
-    font-size: clamp(23px, 3vw, 30px);
-    min-height: 40px;
-    margin-bottom: 15px;
-}
-
-.welcome-content p {
-    color: var(--ink);
-    font-size: 15px;
-    margin: 0 auto 25px;
-}
-
-.primary-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 20px;
-    padding: 13px 19px;
-    background: var(--wine);
-    color: white;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 700;
-    transition: 0.3s ease;
-}
-
-.primary-link:hover {
-    background: var(--ink);
-    transform: translateY(-3px);
-}
-
-.primary-link span {
-    font-size: 18px;
-}
-
-/* HERO IMAGE */
-
-.hero-art {
-    width: 350px;
-    min-width: 270px;
-    min-height: 270px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    z-index: 1;
-    padding: 20px;
-}
-
-.hero-image {
-    width: 320px;
-    height: 320px;
-    max-width: 100%;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 50%;
-    border: 5px solid var(--gold);
-    box-shadow:
-        0 15px 40px rgba(0, 0, 0, 0.3),
-        0 0 25px rgba(201, 164, 106, 0.3);
-    animation: floatPlate 4s ease-in-out infinite;
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-.hero-image:hover {
-    transform: scale(1.05);
-    box-shadow:
-        0 18px 45px rgba(0, 0, 0, 0.4),
-        0 0 35px rgba(201, 164, 106, 0.5);
-}
-
-.floating-note {
-    position: absolute;
-    right: -4px;
-    bottom: 20px;
-    padding: 13px 18px;
-    background: var(--paper);
-    border-radius: 7px;
-    box-shadow: var(--shadow);
-    color: var(--muted);
-    font-size: 10px;
-    transform: rotate(4deg);
-}
-
-.floating-note b {
-    color: var(--wine);
-    font-size: 13px;
-}
-
-@keyframes floatPlate {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-12px);
+    if (element) {
+        element.textContent = message;
     }
 }
 
-/* COMMON SECTIONS */
+document.addEventListener("DOMContentLoaded", function () {
 
-.section {
-    padding: 75px 10%;
-}
+    // MODULE 1: VARIABLES AND SCOPE
 
-.section-tint {
-    background: var(--sage);
-}
+    document.getElementById("variableBtn")?.addEventListener("click", function () {
+        var oldStyle = "var can be reassigned and redeclared in its scope";
+        let cartItems = 2;
+        const fixedGST = 5;
 
-.section-heading {
-    max-width: 650px;
-    margin-bottom: 34px;
-}
+        cartItems = 3;
 
-.section-heading h2 {
-    color: var(--ink);
-    font-size: clamp(28px, 4vw, 39px);
-    letter-spacing: -0.7px;
-    margin-bottom: 8px;
-}
+        const message = [
+            `Canteen: ${canteenName}`,
+            `var example: ${oldStyle}`,
+            `let cartItems after reassignment: ${cartItems}`,
+            `const GST rate: ${fixedGST}% (cannot be reassigned)`
+        ].join("\n");
 
-.section-heading > p:last-child {
-    color: var(--muted);
-    font-size: 13px;
-}
+        writeOutput("variableOutput", message);
 
-/* VARIABLE AND SCOPE CARDS */
+        console.log("VARIABLE DECLARATIONS", {
+            oldStyle,
+            cartItems,
+            fixedGST
+        });
+    });
 
-.concept-grid,
-.event-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-}
+    document.getElementById("scopeBtn")?.addEventListener("click", function () {
 
-.concept-card,
-.demo-panel {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 25px;
-    box-shadow: 0 6px 20px rgba(53, 25, 35, 0.05);
-}
+        const globalMessage = `Global scope: ${canteenName}`;
 
-.concept-card h3,
-.demo-panel h3 {
-    color: var(--ink);
-    font-size: 17px;
-    margin: 10px 0;
-}
+        function functionScopeDemo() {
+            let billAmount = 500;
+            return `Function scope: billAmount = ${billAmount}`;
+        }
 
-.concept-card p {
-    color: var(--muted);
-    font-size: 12px;
-}
+        let blockMessage = "";
 
-.tag {
-    display: inline-block;
-    color: var(--wine);
-    background: var(--sage);
-    padding: 5px 9px;
-    border-radius: 3px;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-}
+        if (true) {
+            let discount = 50;
+            const temporaryGST = 5;
 
-/* BUTTONS */
+            blockMessage = `Block scope: discount = ${discount}, GST = ${temporaryGST}%`;
+        }
 
-.secondary-btn,
-.primary-btn {
-    border: 0;
-    border-radius: 4px;
-    padding: 10px 14px;
-    font-size: 11px;
-    font-weight: 700;
-    transition: transform 0.2s ease, background 0.2s ease;
-}
+        function lexicalScopeDemo() {
+            const cartTotal = 350;
 
-.secondary-btn {
-    background: var(--sage);
-    color: var(--ink);
-}
+            function displayCartTotal() {
+                return `Lexical scope: inner function can access outer cartTotal = ₹${cartTotal}`;
+            }
 
-.secondary-btn:hover {
-    background: var(--muted);
-    color: white;
-    transform: translateY(-2px);
-}
+            return displayCartTotal();
+        }
 
-.primary-btn {
-    background: var(--wine);
-    color: white;
-}
+        const message = [
+            globalMessage,
+            functionScopeDemo(),
+            blockMessage,
+            lexicalScopeDemo()
+        ].join("\n");
 
-.primary-btn:hover {
-    background: var(--ink);
-    transform: translateY(-2px);
-}
+        writeOutput("variableOutput", message);
 
-/* OUTPUT AREAS */
+        console.log("SCOPE DEMONSTRATION", message);
+    });
 
-.hint {
-    color: var(--muted);
-    font-size: 11px;
-    margin: 20px 0 8px;
-}
 
-.output {
-    background: var(--ink);
-    color: var(--cream);
-    border-radius: 6px;
-    padding: 17px;
-    min-height: 68px;
-    overflow-x: auto;
-    white-space: pre-wrap;
-    font: 11px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace;
-}
+    // MODULE 2: FUNCTIONS
 
-/* FUNCTION SECTION */
-
-.function-layout {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 18px;
-}
-
-.button-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-top: 17px;
-}
-
-.demo-panel {
-    background: var(--wine);
-    color: white;
-}
-
-.demo-panel h3 {
-    color: white;
-}
-
-.demo-panel .tag {
-    background: var(--gold);
-    color: var(--ink);
-}
-
-.demo-panel .output {
-    background: var(--ink);
-    min-height: 170px;
-}
-
-/* EVENTS SECTION */
-
-.event-grid {
-    grid-template-columns: repeat(3, 1fr);
-}
-
-.event-playground {
-    min-height: 145px;
-    margin-top: 14px;
-    padding: 15px;
-    text-align: center;
-    border: 1px dashed var(--gold);
-    border-radius: 6px;
-    background: var(--paper);
-    transition: 0.2s ease;
-}
-
-.event-playground.active {
-    background: var(--sage);
-    border-color: var(--wine);
-}
-
-.big-emoji {
-    display: block;
-    font-size: 30px;
-}
-
-.event-playground p {
-    margin: 7px 0 3px;
-    color: var(--ink);
-}
-
-.event-playground small {
-    color: var(--wine);
-    font-size: 10px;
-}
-
-.text-input {
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--paper);
-    padding: 11px 12px;
-    outline: none;
-    font-size: 12px;
-    color: var(--ink);
-}
-
-.text-input:focus {
-    border-color: var(--wine);
-    box-shadow: 0 0 0 3px rgba(100, 43, 59, 0.12);
-}
-
-.event-result {
-    color: var(--wine);
-    font-size: 11px;
-    margin: 12px 0 0;
-    min-height: 18px;
-}
-
-.form-demo {
-    margin-top: 18px;
-}
-
-.form-demo form {
-    display: flex;
-    gap: 10px;
-    max-width: 520px;
-}
-
-.form-demo form .text-input {
-    flex: 1;
-}
-
-/* EVENT TRIGGERS */
-
-#triggers .concept-card {
-    margin-bottom: 18px;
-}
-
-#triggerStatus,
-#customEventStatus {
-    margin-top: 12px;
-}
-
-/* POPUP SECTION */
-
-.popup-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.popup-card {
-    text-align: center;
-}
-
-.popup-icon {
-    width: 39px;
-    height: 39px;
-    display: inline-grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--sage);
-    color: var(--gold);
-    font-family: Georgia, serif;
-    font-size: 22px;
-}
-
-.popup-card .secondary-btn {
-    margin-top: 5px;
-}
-
-/* FOOD MENU */
-
-.menu-section {
-    padding-bottom: 85px;
-}
-
-.menu-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 18px;
-}
-
-.menu-toolbar .text-input {
-    max-width: 320px;
-    background: var(--paper);
-}
-
-.menu-count {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.food-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-}
-
-/* FOOD CARDS */
-
-.food-card {
-    min-width: 0;
-    overflow: hidden;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    box-shadow: 0 6px 20px rgba(53, 25, 35, 0.06);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    transform-style: preserve-3d;
-}
-
-.food-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow);
-}
-
-/* FOOD IMAGES */
-
-.food-image {
-    width: 100%;
-    height: 200px;
-    display: block;
-    object-fit: cover;
-    object-position: center;
-    border-bottom: 2px solid var(--gold);
-    background: var(--sage);
-    transition: transform 0.4s ease, filter 0.4s ease;
-}
-
-.food-card:hover .food-image {
-    transform: scale(1.04);
-    filter: brightness(1.08);
-}
-
-/* FOOD DETAILS */
-
-.food-info {
-    padding: 15px;
-}
-
-.food-category {
-    display: block;
-    color: var(--gold);
-    font-size: 9px;
-    letter-spacing: 1px;
-    font-weight: 700;
-}
-
-.food-info h3 {
-    color: var(--ink);
-    font-size: 15px;
-    margin: 6px 0 13px;
-}
-
-.food-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-}
-
-.food-bottom strong {
-    color: var(--wine);
-    font-size: 14px;
-}
-
-.add-btn {
-    border: 0;
-    border-radius: 4px;
-    background: var(--wine);
-    color: white;
-    padding: 8px 12px;
-    font-size: 10px;
-    font-weight: 700;
-    transition: background 0.3s ease, transform 0.3s ease;
-}
-
-.add-btn:hover {
-    background: var(--ink);
-    transform: translateY(-2px);
-}
-
-/* SHOPPING CART */
-
-.cart-layout {
-    display: grid;
-    grid-template-columns: 1.4fr 0.8fr;
-    gap: 18px;
-    margin-top: 28px;
-    align-items: start;
-}
-
-.cart-panel,
-.bill-panel {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 23px;
-}
-
-.cart-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.cart-heading h3,
-.bill-panel h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    color: var(--ink);
-    margin: 0 0 15px;
-}
-
-.cart-badge {
-    background: var(--sage);
-    color: var(--wine);
-    padding: 5px 9px;
-    border-radius: 20px;
-    font-size: 10px;
-}
-
-.empty-cart {
-    color: var(--muted);
-    text-align: center;
-    padding: 28px 5px;
-    font-size: 12px;
-}
-
-.cart-row {
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    align-items: center;
-    gap: 15px;
-    padding: 13px 0;
-    border-top: 1px solid var(--line);
-}
-
-.cart-row strong {
-    display: block;
-    font-size: 12px;
-}
-
-.cart-row small {
-    color: var(--muted);
-    font-size: 10px;
-}
-
-.quantity-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.quantity-controls button {
-    width: 25px;
-    height: 25px;
-    border: 1px solid var(--line);
-    background: var(--paper);
-    border-radius: 4px;
-    color: var(--wine);
-}
-
-.quantity-controls button:hover {
-    background: var(--sage);
-}
-
-.quantity-controls span {
-    font-size: 11px;
-    min-width: 12px;
-    text-align: center;
-}
-
-.remove-btn {
-    border: 0;
-    background: none;
-    color: #B45C4E;
-    font-size: 10px;
-}
-
-.remove-btn:hover {
-    color: var(--ink);
-    text-decoration: underline;
-}
-
-/* BILL DETAILS */
-
-.bill-panel {
-    background: var(--paper);
-}
-
-.bill-panel h3 {
-    margin-bottom: 20px;
-}
-
-.bill-line {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.bill-line strong {
-    color: var(--ink);
-}
-
-.discount-line strong {
-    color: var(--wine);
-}
-
-.total-line {
-    margin-top: 8px;
-    border-bottom: 0;
-    color: var(--ink);
-    font-weight: 700;
-    font-size: 13px;
-}
-
-.total-line strong {
-    color: var(--wine);
-    font-size: 19px;
-}
-
-.order-btn {
-    width: 100%;
-    margin-top: 12px;
-    padding: 13px;
-}
-
-.bill-note {
-    display: block;
-    color: var(--muted);
-    font-size: 9px;
-    text-align: center;
-    margin-top: 10px;
-}
-
-.order-message {
-    color: var(--wine);
-    font-size: 11px;
-    text-align: center;
-    margin: 12px 0 0;
-}
-
-/* CONSOLE NOTE */
-
-.console-note {
-    margin: 0;
-    padding: 48px 10%;
-    background: var(--sage);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-}
-
-.console-note h2 {
-    color: var(--ink);
-    font-size: 28px;
-    margin-bottom: 7px;
-}
-
-.console-note p:not(.eyebrow) {
-    color: var(--muted);
-    font-size: 12px;
-    max-width: 470px;
-    margin-bottom: 0;
-}
-
-.console-shortcut {
-    padding: 14px 18px;
-    border: 1px solid var(--gold);
-    border-radius: 5px;
-    color: var(--wine);
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.console-shortcut span {
-    color: var(--muted);
-    font-weight: 400;
-}
-
-/* FOOTER */
-
-footer {
-    display: flex;
-    justify-content: space-between;
-    padding: 20px 10%;
-    background: var(--ink);
-    color: var(--cream);
-    font-size: 10px;
-}
-
-footer span:first-child {
-    font-weight: 700;
-    letter-spacing: 0.5px;
-}
-
-/* DARK THEME */
-
-body.dark {
-    --ink: #FFF6EB;
-    --wine: #C9A46A;
-    --muted: #D8BBAA;
-    --cream: #24151B;
-    --paper: #351923;
-    --gold: #E2BD7D;
-    --sage: #4B3039;
-    --line: #60434B;
-    --shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
-}
-
-body.dark .site-header {
-    background: rgba(36, 21, 27, 0.97);
-}
-
-body.dark nav a,
-body.dark .brand strong,
-body.dark .concept-card h3,
-body.dark .food-info h3 {
-    color: var(--ink);
-}
-
-body.dark .hero {
-    background: var(--cream);
-}
-
-body.dark .food-card,
-body.dark .concept-card,
-body.dark .cart-panel,
-body.dark .bill-panel,
-body.dark .demo-panel {
-    background: var(--paper);
-}
-
-body.dark .text-input {
-    background: var(--paper);
-    color: var(--ink);
-    border-color: var(--line);
-}
-
-/* TABLET RESPONSIVENESS */
-
-@media (max-width: 1050px) {
-    nav {
-        gap: 11px;
+    function calculateTotal(price, quantity) {
+        return price * quantity;
     }
 
-    nav a {
-        font-size: 10px;
+    const calculateGST = function (amount) {
+        return amount * gstRate;
+    };
+
+    const calculateDiscount = (amount) => amount * discountRate;
+
+    function showFunctionResult(message) {
+        writeOutput("functionOutput", message);
+        console.log(message);
     }
 
-    .food-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    document.getElementById("declarationBtn")?.addEventListener("click", function () {
+        showFunctionResult(
+            `Function declaration\ncalculateTotal(100, 2) = ₹${calculateTotal(100, 2)}`
+        );
+    });
+
+    document.getElementById("expressionBtn")?.addEventListener("click", function () {
+        showFunctionResult(
+            `Function expression\ncalculateGST(500) = ₹${calculateGST(500).toFixed(2)}`
+        );
+    });
+
+    document.getElementById("arrowBtn")?.addEventListener("click", function () {
+        showFunctionResult(
+            `Arrow function\ncalculateDiscount(500) = ₹${calculateDiscount(500).toFixed(2)}`
+        );
+    });
+
+    document.getElementById("anonymousBtn")?.addEventListener("click", function () {
+        showFunctionResult(
+            "Anonymous function\nThis anonymous callback runs when its button is clicked."
+        );
+    });
+
+    document.getElementById("iifeBtn")?.addEventListener("click", function () {
+
+        const result = (function () {
+            return "IIFE: Canteen application initialization code executed immediately.";
+        })();
+
+        showFunctionResult(result);
+    });
+
+    document.getElementById("parameterBtn")?.addEventListener("click", function () {
+
+        function welcome() {
+            return "Welcome to RGUKT Canteen (function without parameters).";
+        }
+
+        function addToCartExample(item, quantity) {
+            return `${item}, quantity ${quantity} (function with parameters).`;
+        }
+
+        function showMessage() {
+            console.log("Order placed successfully (function without explicit return value).");
+        }
+
+        showMessage();
+
+        showFunctionResult(
+            `${welcome()}\n${addToCartExample("Biryani", 2)}\ncalculateTotal(100, 3) returns ₹${calculateTotal(100, 3)}.`
+        );
+    });
+
+
+    // MODULE 3: EVENTS
+
+    const mousePlayground = document.getElementById("mousePlayground");
+    const mouseStatus = document.getElementById("mouseStatus");
+
+    if (mousePlayground && mouseStatus) {
+
+        mousePlayground.addEventListener("click", function () {
+            mouseStatus.textContent = "click event detected";
+        });
+
+        mousePlayground.addEventListener("dblclick", function () {
+            mouseStatus.textContent = "dblclick event detected";
+        });
+
+        mousePlayground.addEventListener("mouseover", function () {
+            mousePlayground.classList.add("active");
+            mouseStatus.textContent = "mouseover event detected";
+        });
+
+        mousePlayground.addEventListener("mouseout", function () {
+            mousePlayground.classList.remove("active");
+            mouseStatus.textContent = "mouseout event detected";
+        });
+
+        mousePlayground.addEventListener("mousedown", function () {
+            mouseStatus.textContent = "mousedown event detected";
+        });
+
+        mousePlayground.addEventListener("mouseup", function () {
+            mouseStatus.textContent = "mouseup event detected";
+        });
+
+        mousePlayground.addEventListener("mousemove", function (event) {
+            mousePlayground.title = `Pointer: ${event.offsetX}, ${event.offsetY}`;
+        });
     }
 
-    .food-image {
-        height: 190px;
-    }
-}
+    const keyInput = document.getElementById("keyInput");
+    const keyStatus = document.getElementById("keyStatus");
 
-/* MOBILE RESPONSIVENESS */
+    if (keyInput && keyStatus) {
 
-@media (max-width: 760px) {
-    .site-header {
-        padding: 0 5%;
-    }
+        keyInput.addEventListener("keydown", function (event) {
+            keyStatus.textContent = `keydown: "${event.key}"`;
+        });
 
-    .menu-toggle {
-        display: block;
+        keyInput.addEventListener("keyup", function (event) {
+            keyStatus.textContent = `keyup: "${event.key}"`;
+        });
     }
 
-    nav {
-        display: none;
-        position: absolute;
-        top: 75px;
-        left: 0;
-        right: 0;
-        padding: 18px 6%;
-        background: var(--paper);
-        border-bottom: 1px solid var(--line);
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
+    const searchInput = document.getElementById("searchInput");
+    const searchStatus = document.getElementById("searchStatus");
+
+    if (searchInput && searchStatus) {
+
+        searchInput.addEventListener("input", function () {
+            const query = this.value.trim();
+
+            searchStatus.textContent = query
+                ? `Input event: you entered "${query}".`
+                : "Start typing to see the input event.";
+        });
     }
 
-    nav.open {
-        display: flex;
+    const demoName = document.getElementById("demoName");
+    const formStatus = document.getElementById("formStatus");
+
+    if (demoName && formStatus) {
+
+        demoName.addEventListener("focus", function () {
+            demoName.style.backgroundColor = "#f0f5ec";
+        });
+
+        demoName.addEventListener("blur", function () {
+            demoName.style.backgroundColor = "#fffefa";
+            formStatus.textContent = "Blur event: name field lost focus.";
+        });
     }
 
-    .hero {
-        padding: 55px 7%;
-        min-height: auto;
-        flex-direction: column;
-        text-align: center;
+    document.getElementById("demoForm")?.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = demoName?.value.trim();
+
+        if (!name) {
+            writeOutput("formStatus", "Please enter your name.");
+            return;
+        }
+
+        writeOutput("formStatus", `Submit event: Hello, ${name}!`);
+    });
+
+
+    // MODULE 4: EVENT HANDLING AND PROGRAMMATIC TRIGGERS
+
+    function inlineDemo() {
+        writeOutput(
+            "triggerStatus",
+            "Inline event handling: onclick called inlineDemo()."
+        );
     }
 
-    .hero-content,
-    .welcome-content {
-        margin: auto;
+    window.inlineDemo = inlineDemo;
+
+    const domPropertyButton = document.getElementById("domPropertyBtn");
+
+    if (domPropertyButton) {
+        domPropertyButton.onclick = function () {
+            writeOutput(
+                "triggerStatus",
+                "DOM event property: onclick function executed."
+            );
+        };
     }
 
-    .hero-content > p,
-    .welcome-content > p {
-        margin-left: auto;
-        margin-right: auto;
+    const listenerButton = document.getElementById("listenerBtn");
+
+    function listenerDemo() {
+        writeOutput(
+            "triggerStatus",
+            "addEventListener(): registered event handler executed."
+        );
     }
 
-    .hero-art {
-        width: 270px;
-        min-width: 0;
-        min-height: 250px;
-        margin: 15px auto 0;
+    if (listenerButton) {
+        listenerButton.addEventListener("click", listenerDemo);
     }
 
-    .hero-image {
-        width: 250px;
-        height: 250px;
+    document.getElementById("removeListenerBtn")?.addEventListener("click", function () {
+
+        if (listenerButton) {
+            listenerButton.removeEventListener("click", listenerDemo);
+        }
+
+        writeOutput(
+            "triggerStatus",
+            "The addEventListener handler has been removed. Click its button to test."
+        );
+    });
+
+    const cartDemoButton = document.getElementById("cartDemoBtn");
+
+    cartDemoButton?.addEventListener("click", function () {
+        writeOutput("customEventStatus", "Cart demo button was clicked.");
+    });
+
+    document.getElementById("autoClickBtn")?.addEventListener("click", function () {
+
+        if (cartDemoButton) {
+            cartDemoButton.click();
+
+            writeOutput(
+                "customEventStatus",
+                "click(): JavaScript automatically clicked the cart demo button."
+            );
+        }
+    });
+
+    const cartItemsElement = document.getElementById("cartItems");
+
+    if (cartItemsElement) {
+        cartItemsElement.addEventListener("cartUpdated", function () {
+            writeOutput(
+                "customEventStatus",
+                "dispatchEvent(): custom cartUpdated event received. Cart updated!"
+            );
+        });
     }
 
-    .floating-note {
-        right: -5px;
-        bottom: 8px;
+    document.getElementById("dispatchBtn")?.addEventListener("click", function () {
+
+        if (cartItemsElement) {
+            cartItemsElement.dispatchEvent(new Event("cartUpdated"));
+        }
+    });
+
+    document.addEventListener("orderPlaced", function (event) {
+
+        const details = event.detail;
+
+        writeOutput(
+            "customEventStatus",
+            `CustomEvent received: Order #${details.orderId} — ${details.status}`
+        );
+    });
+
+    document.getElementById("customEventBtn")?.addEventListener("click", function () {
+
+        const orderEvent = new CustomEvent("orderPlaced", {
+            detail: {
+                orderId: Math.floor(100 + Math.random() * 900),
+                status: "Success"
+            }
+        });
+
+        document.dispatchEvent(orderEvent);
+    });
+
+
+    // MODULE 5: POPUP BOXES
+
+    document.getElementById("alertBtn")?.addEventListener("click", function () {
+        alert("Welcome to Campus Canteen!");
+
+        writeOutput("popupStatus", "Alert box was displayed.");
+    });
+
+    document.getElementById("confirmBtn")?.addEventListener("click", function () {
+
+        const result = confirm("Do you want to place a sample order?");
+
+        writeOutput(
+            "popupStatus",
+            result
+                ? "Confirm returned true: Order Confirmed."
+                : "Confirm returned false: Order Cancelled."
+        );
+    });
+
+    document.getElementById("promptBtn")?.addEventListener("click", function () {
+
+        const customerName = prompt("Enter your name:");
+
+        writeOutput(
+            "popupStatus",
+            customerName === null
+                ? "Prompt was cancelled."
+                : `Welcome, ${customerName.trim() || "Customer"}!`
+        );
+    });
+
+
+    // MINI APPLICATION: FOOD MENU AND SHOPPING CART
+
+    function dispatchCartUpdated() {
+        if (cartItemsElement) {
+            cartItemsElement.dispatchEvent(new Event("cartUpdated"));
+        }
     }
 
-    .section {
-        padding: 58px 7%;
+    function addToCart(itemName) {
+
+        const item = foodItems.find((food) => food.name === itemName);
+
+        if (!item) return;
+
+        const existingItem = cart.find(
+            (cartItem) => cartItem.name === itemName
+        );
+
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({
+                ...item,
+                quantity: 1
+            });
+        }
+
+        renderCart();
+        dispatchCartUpdated();
     }
 
-    .event-grid {
-        grid-template-columns: repeat(2, 1fr);
+    function changeQuantity(itemName, change) {
+
+        const item = cart.find(
+            (cartItem) => cartItem.name === itemName
+        );
+
+        if (!item) return;
+
+        item.quantity += change;
+
+        if (item.quantity <= 0) {
+            cart = cart.filter(
+                (cartItem) => cartItem.name !== itemName
+            );
+        }
+
+        renderCart();
+        dispatchCartUpdated();
     }
 
-    .food-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    function removeItem(itemName) {
+
+        cart = cart.filter(
+            (item) => item.name !== itemName
+        );
+
+        renderCart();
+        dispatchCartUpdated();
     }
 
-    .food-image {
-        height: 170px;
+    function calculateCartBill() {
+
+        const subtotal = cart.reduce(
+            (sum, item) => sum + item.price * item.quantity,
+            0
+        );
+
+        const gst = calculateGST(subtotal);
+
+        const discount = subtotal >= 200
+            ? calculateDiscount(subtotal)
+            : 0;
+
+        const total = subtotal + gst - discount;
+
+        return {
+            subtotal,
+            gst,
+            discount,
+            total
+        };
     }
 
-    .cart-layout {
-        grid-template-columns: 1fr;
+    function renderCart() {
+
+        const cartItemsContainer = document.getElementById("cartItems");
+
+        if (!cartItemsContainer) return;
+
+        const totalQuantity = cart.reduce(
+            (sum, item) => sum + item.quantity,
+            0
+        );
+
+        const cartCount = document.getElementById("cartCount");
+
+        if (cartCount) {
+            cartCount.textContent =
+                `${totalQuantity} item${totalQuantity === 1 ? "" : "s"}`;
+        }
+
+        if (cart.length === 0) {
+
+            cartItemsContainer.innerHTML = `
+                <p class="empty-cart">
+                    Your cart is empty. Add something tasty!
+                </p>
+            `;
+
+        } else {
+
+            cartItemsContainer.innerHTML = cart.map((item) => `
+
+                <div class="cart-row">
+
+                    <div>
+                        <strong>${item.name}</strong>
+                        <small>
+                            ${money(item.price)} each ·
+                            Subtotal: ${money(item.price * item.quantity)}
+                        </small>
+                    </div>
+
+                    <div class="quantity-controls">
+
+                        <button
+                            type="button"
+                            data-action="decrease"
+                            data-name="${item.name}"
+                            aria-label="Decrease ${item.name} quantity">
+                            −
+                        </button>
+
+                        <span>${item.quantity}</span>
+
+                        <button
+                            type="button"
+                            data-action="increase"
+                            data-name="${item.name}"
+                            aria-label="Increase ${item.name} quantity">
+                            +
+                        </button>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="remove-btn"
+                        data-action="remove"
+                        data-name="${item.name}">
+                        Remove
+                    </button>
+
+                </div>
+
+            `).join("");
+        }
+
+        const bill = calculateCartBill();
+
+        const subtotalElement = document.getElementById("subtotal");
+        const gstElement = document.getElementById("gst");
+        const discountElement = document.getElementById("discount");
+        const grandTotalElement = document.getElementById("grandTotal");
+
+        if (subtotalElement) {
+            subtotalElement.textContent = money(bill.subtotal);
+        }
+
+        if (gstElement) {
+            gstElement.textContent = money(bill.gst);
+        }
+
+        if (discountElement) {
+            discountElement.textContent = `−${money(bill.discount)}`;
+        }
+
+        if (grandTotalElement) {
+            grandTotalElement.textContent = money(bill.total);
+        }
     }
 
-    .popup-row {
-        grid-template-columns: repeat(2, 1fr);
+
+    // ADD FOOD ITEMS TO CART
+
+    document.getElementById("foodGrid")?.addEventListener("click", function (event) {
+
+        const button = event.target.closest("[data-food]");
+
+        if (!button) return;
+
+        addToCart(button.dataset.food);
+    });
+
+
+    // CHANGE QUANTITY OR REMOVE ITEMS
+
+    cartItemsElement?.addEventListener("click", function (event) {
+
+        const button = event.target.closest("[data-action]");
+
+        if (!button) return;
+
+        const action = button.dataset.action;
+        const itemName = button.dataset.name;
+
+        if (action === "increase") {
+            changeQuantity(itemName, 1);
+        }
+
+        if (action === "decrease") {
+            changeQuantity(itemName, -1);
+        }
+
+        if (action === "remove") {
+            removeItem(itemName);
+        }
+    });
+
+
+    // FOOD SEARCH
+
+    document.getElementById("foodSearch")?.addEventListener("input", function () {
+
+        const query = this.value.toLowerCase().trim();
+
+        const cards = document.querySelectorAll(".food-card");
+
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+
+            const foodName = card.dataset.name || "";
+
+            const matches = foodName.includes(query);
+
+            card.hidden = !matches;
+
+            if (matches) {
+                visibleCount++;
+            }
+        });
+
+        const menuCount = document.getElementById("menuCount");
+
+        if (menuCount) {
+            menuCount.textContent =
+                `${visibleCount} choice${visibleCount === 1 ? "" : "s"} found`;
+        }
+    });
+
+
+    // PLACE ORDER
+
+    document.getElementById("placeOrderBtn")?.addEventListener("click", function () {
+
+        if (cart.length === 0) {
+            alert("Your cart is empty. Please add food items first.");
+            return;
+        }
+
+        const bill = calculateCartBill();
+
+        const confirmed = confirm(
+            `Your total is ${money(bill.total)}. Do you want to place the order?`
+        );
+
+        if (!confirmed) {
+            writeOutput(
+                "orderMessage",
+                "Order cancelled. Your cart is unchanged."
+            );
+            return;
+        }
+
+        const customerName = prompt("Please enter your name:");
+
+        if (customerName === null || !customerName.trim()) {
+
+            writeOutput(
+                "orderMessage",
+                "Order not placed. A customer name is required."
+            );
+
+            return;
+        }
+
+        const orderId = Math.floor(1000 + Math.random() * 9000);
+
+        const orderEvent = new CustomEvent("orderPlaced", {
+            detail: {
+                orderId,
+                status: "Success",
+                customer: customerName.trim(),
+                total: bill.total
+            }
+        });
+
+        document.dispatchEvent(orderEvent);
+
+        writeOutput(
+            "orderMessage",
+            `Thank you, ${customerName.trim()}! Your order #${orderId} is confirmed.`
+        );
+
+        alert(
+            `Order placed successfully, ${customerName.trim()}! Your total is ${money(bill.total)}.`
+        );
+
+        cart = [];
+
+        renderCart();
+        dispatchCartUpdated();
+    });
+
+
+    // MOBILE NAVIGATION
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    if (menuToggle && mainNav) {
+
+        menuToggle.addEventListener("click", function () {
+            mainNav.classList.toggle("open");
+        });
+
+        mainNav.querySelectorAll("a").forEach((link) => {
+
+            link.addEventListener("click", function () {
+                mainNav.classList.remove("open");
+            });
+
+        });
     }
 
-    .console-note {
-        padding: 38px 7%;
-    }
-}
 
-/* SMALL MOBILE SCREENS */
+    // TYPEWRITER EFFECT
 
-@media (max-width: 520px) {
-    .hero {
-        display: flex;
-    }
+    if (typeof Typewriter !== "undefined" &&
+        document.getElementById("typewriter")) {
 
-    .hero-image {
-        width: 210px;
-        height: 210px;
-    }
-
-    .hero-art {
-        width: 230px;
-        min-height: 220px;
+        new Typewriter("#typewriter", {
+            strings: [
+                "Good food.",
+                "Smart ordering.",
+                "Happy campus!"
+            ],
+            autoStart: true,
+            loop: true,
+            delay: 70,
+            deleteSpeed: 40
+        });
     }
 
-    .concept-grid,
-    .function-layout,
-    .event-grid,
-    .popup-row {
-        grid-template-columns: 1fr;
+
+    // PARTICLES BACKGROUND
+
+    if (typeof particlesJS !== "undefined" &&
+        document.getElementById("particles-js")) {
+
+        particlesJS("particles-js", {
+
+            particles: {
+                number: {
+                    value: 35,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+
+                color: {
+                    value: "#C9A46A"
+                },
+
+                shape: {
+                    type: "circle"
+                },
+
+                opacity: {
+                    value: 0.35,
+                    random: true
+                },
+
+                size: {
+                    value: 3,
+                    random: true
+                },
+
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#A66B58",
+                    opacity: 0.2,
+                    width: 1
+                },
+
+                move: {
+                    enable: true,
+                    speed: 1.5,
+                    direction: "none",
+                    random: false,
+                    straight: false,
+                    out_mode: "out"
+                }
+            },
+
+            interactivity: {
+                detect_on: "canvas",
+
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: "grab"
+                    },
+
+                    onclick: {
+                        enable: true,
+                        mode: "push"
+                    },
+
+                    resize: true
+                },
+
+                modes: {
+                    grab: {
+                        distance: 140,
+                        line_linked: {
+                            opacity: 0.4
+                        }
+                    },
+
+                    push: {
+                        particles_nb: 3
+                    }
+                }
+            },
+
+            retina_detect: true
+        });
     }
 
-    .form-demo form {
-        flex-direction: column;
+
+    // VANILLA TILT EFFECT
+
+    if (typeof VanillaTilt !== "undefined") {
+
+        VanillaTilt.init(
+            document.querySelectorAll(".food-card"),
+            {
+                max: 5,
+                speed: 400,
+                glare: true,
+                "max-glare": 0.15
+            }
+        );
     }
 
-    .menu-toolbar {
-        align-items: stretch;
-        flex-direction: column;
-    }
 
-    .menu-toolbar .text-input {
-        max-width: 100%;
-    }
+    // INITIALIZE APPLICATION
 
-    .food-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
-    }
+    console.log(`${canteenName} application initialized.`);
+    console.log("GST rate:", gstRate * 100 + "%");
+    console.log("Available food items:", foodItems);
 
-    .food-image {
-        height: 145px;
-    }
+    renderCart();
 
-    .food-info {
-        padding: 10px;
-    }
-
-    .food-info h3 {
-        font-size: 11px;
-    }
-
-    .food-category {
-        font-size: 8px;
-    }
-
-    .food-bottom {
-        flex-wrap: wrap;
-    }
-
-    .add-btn {
-        padding: 7px 9px;
-    }
-
-    .cart-row {
-        gap: 8px;
-    }
-
-    .console-note {
-        display: block;
-        padding: 38px 7%;
-    }
-
-    .console-shortcut {
-        display: inline-block;
-        margin-top: 20px;
-    }
-
-    footer {
-        padding: 18px 7%;
-        gap: 12px;
-        flex-direction: column;
-    }
-}
-
-/* REDUCED MOTION ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-}
+});
